@@ -14,8 +14,8 @@ on:
 env:
   # pihole version to use
   PIHOLE_VERSION: latest
-  KEEPALIVED_VERSION: 2.3 # only specify up to minor version, it's using a fuzzy match, e.g. keepalived=~2.3
-  UNBOUND_VERSION: 1.25 # same fuzzy match, e.g. unbound=~1.25
+  KEEPALIVED_VERSION: 2.3.4 # exact pin - bump deliberately
+  UNBOUND_VERSION: 1.25.2 # exact pin - bump deliberately
 
 jobs:
   expose-vars:
