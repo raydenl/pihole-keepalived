@@ -17,6 +17,9 @@ on:
       keepalived_version:
         required: true
         type: string
+      unbound_version:
+        required: true
+        type: string
       config_filename:
         required: true
         type: string
@@ -77,6 +80,7 @@ jobs:
             PIHOLE_VERSION=${{ inputs.pihole_version }}
             CONFIG_FILENAME=${{ inputs.config_filename }}
             KEEPALIVED_VERSION=${{ inputs.keepalived_version }}
+            UNBOUND_VERSION=${{ inputs.unbound_version }}
           platforms: linux/arm64
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ env.REGISTRY }}/${{ inputs.image_name }}:${{ env.TAG }}

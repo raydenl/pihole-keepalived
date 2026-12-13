@@ -15,6 +15,7 @@ env:
   # pihole version to use
   PIHOLE_VERSION: latest
   KEEPALIVED_VERSION: 2.3 # only specify up to minor version, it's using a fuzzy match, e.g. keepalived=~2.3
+  UNBOUND_VERSION: 1.25 # same fuzzy match, e.g. unbound=~1.25
 
 jobs:
   expose-vars:
@@ -22,6 +23,7 @@ jobs:
     outputs:
       pihole-version: ${{ env.PIHOLE_VERSION }}
       keepalived-version: ${{ env.KEEPALIVED_VERSION }}
+      unbound-version: ${{ env.UNBOUND_VERSION }}
     steps:
       - run: echo "Exposing env variables to make available for reuseable workflows"
   master-publish:
@@ -38,6 +40,7 @@ jobs:
       config_filename: keepalived_master
       pihole_version: ${{ needs.expose-vars.outputs.pihole-version }}
       keepalived_version: ${{ needs.expose-vars.outputs.keepalived-version }}
+      unbound_version: ${{ needs.expose-vars.outputs.unbound-version }}
   backup-publish:
     permissions:
       contents: read
@@ -52,3 +55,4 @@ jobs:
       config_filename: keepalived_backup
       pihole_version: ${{ needs.expose-vars.outputs.pihole-version }}
       keepalived_version: ${{ needs.expose-vars.outputs.keepalived-version }}
+      unbound_version: ${{ needs.expose-vars.outputs.unbound-version }}
