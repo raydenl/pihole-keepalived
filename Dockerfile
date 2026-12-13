@@ -4,13 +4,13 @@ ARG PIHOLE_IMAGE=pihole/pihole:${PIHOLE_VERSION}
 FROM ${PIHOLE_IMAGE}
 
 # Install keepalived + unbound (recursive, DNSSEC-validating resolver).
-# Versions are pinned exactly by the workflow so builds are deterministic;
+# Versions are pinned to an exact upstream release (~X.Y.Z accepts Alpine's -rN);
 # the daily cron surfaces new versions instead of silently absorbing them.
 ARG KEEPALIVED_VERSION
 ARG UNBOUND_VERSION
 RUN apk add --no-cache \
-        keepalived="${KEEPALIVED_VERSION}" \
-        unbound="${UNBOUND_VERSION}"
+        keepalived="~${KEEPALIVED_VERSION}" \
+        unbound="~${UNBOUND_VERSION}"
 
 # Add config
 ARG CONFIG_FILENAME

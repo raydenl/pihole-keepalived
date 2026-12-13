@@ -14,8 +14,8 @@ on:
 env:
   # pihole version to use
   PIHOLE_VERSION: latest
-  KEEPALIVED_VERSION: 2.3.4 # exact pin - bump deliberately
-  UNBOUND_VERSION: 1.25.2 # exact pin - bump deliberately
+  KEEPALIVED_VERSION: 2.3.4 # upstream-exact pin (~ accepts Alpine -rN), bump deliberately
+  UNBOUND_VERSION: 1.25.2 # upstream-exact pin (~ accepts Alpine -rN), bump deliberately
 
 jobs:
   expose-vars:
