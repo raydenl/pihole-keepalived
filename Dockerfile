@@ -12,6 +12,10 @@ RUN apk add --no-cache \
         keepalived="~${KEEPALIVED_VERSION}" \
         unbound="~${UNBOUND_VERSION}"
 
+# Health-check script referenced by the keepalived configs
+COPY chk_pihole.sh /etc/pihole/chk_pihole.sh
+RUN chmod +x /etc/pihole/chk_pihole.sh
+
 # Add config
 ARG CONFIG_FILENAME
 COPY ${CONFIG_FILENAME}.conf /etc/keepalived/keepalived.conf
